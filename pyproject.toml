@@ -1,0 +1,9 @@
+[project]
+name = "dbt-locations-performance"
+version = "0.1.0"
+description = "Snowflake + dbt Core analytics engineering pipeline for the Uberall Locations Performance case study."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "dbt-core==1.9.11",
+    "dbt-snowflake==1.9.2",
+]

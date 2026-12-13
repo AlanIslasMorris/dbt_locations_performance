@@ -1,0 +1,18 @@
+# Copy this block into ~/.dbt/profiles.yml (outside Git).
+# Export SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, and SNOWFLAKE_PRIVATE_KEY_PATH
+# in your local shell before running `uv run dbt debug`.
+
+dbt_locations_performance:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      role: UBERALL_CASE_DBT_DEV
+      authenticator: snowflake_jwt
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      warehouse: COMPUTE_WH
+      database: UBERALL_CASE
+      schema: DEV
+      threads: 4
