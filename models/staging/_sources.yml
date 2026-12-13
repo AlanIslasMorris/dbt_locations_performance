@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: uberall_raw
+    description: Immutable Bronze extracts from the Uberall Locations Performance case study (extracted 2026-11-01).
+    database: UBERALL_CASE
+    schema: RAW
+    tables:
+      - name: locations
+        identifier: LOCATIONS
+        description: Raw SCD Type 2 customer locations extract (325 rows across 300 unique locations).
+        columns:
+          - name: location_id
+            data_tests:
+              - not_null
+          - name: business_id
+            data_tests:
+              - not_null
+          - name: valid_from
+            data_tests:
+              - not_null
+
+      - name: reviews
+        identifier: REVIEWS
+        description: Raw consumer reviews extract covering 2025-11-01 to 2026-10-31 (2,000 rows; 1,885 unique review_ids).
+        columns:
+          - name: review_id
+            data_tests:
+              - not_null
+          - name: location_id
+            data_tests:
+              - not_null
+          - name: directory
+            data_tests:
+              - not_null
+          - name: rating
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: [1, 2, 3, 4, 5]
+                  quote: false
+          - name: review_created_at
+            data_tests:
+              - not_null
