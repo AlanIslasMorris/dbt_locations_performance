@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_locations
+    description: Gold SCD Type 2 location dimension (325 versioned rows across 300 unique locations) with normalized plan tiers and coalesced validity windows.
+    columns:
+      - name: location_version_key
+        description: Composite primary key uniquely identifying each SCD Type 2 location version (location_id | valid_from_at date).
+        data_tests:
+          - unique
+          - not_null
+      - name: location_id
+        description: Natural identifier of the physical customer location managed in Uberall.
+        data_tests:
+          - not_null
+      - name: business_id
+        description: Parent customer account identifier; one business can own multiple locations.
+        data_tests:
+          - not_null
+      - name: plan_tier
+        description: Standardized product subscription tier valid during [valid_from_at, valid_to_at), with nulls and lowercase 'unknown' normalized to 'UNKNOWN' (DQ-05).
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['BASIC', 'PROFESSIONAL', 'ENTERPRISE', 'UNKNOWN']
+      - name: country
+        description: Uppercase ISO country code of the physical location.
+      - name: industry
+        description: Business vertical of the customer account (e.g., Hospitality, Retail, Healthcare).
+      - name: location_status
+        description: Current SCD Type 1 account status as of extract date 2026-11-01 ('ACTIVE' or 'CHURNED').
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['ACTIVE', 'CHURNED']
+      - name: created_date
+        description: Date the location was originally created in Uberall.
+      - name: churned_date
+        description: Date the location churned (NULL for active locations).
+      - name: valid_from_at
+        description: Inclusive start timestamp (UTC TIMESTAMP_NTZ) for this SCD Type 2 version.
+      - name: valid_to_at
+        description: Exclusive end timestamp (UTC TIMESTAMP_NTZ) for this SCD Type 2 version, coalesced to 2099-12-31 00:00:00 for current rows (DQ-03).
+      - name: is_current_version
+        description: Boolean indicator set to TRUE when this row is the location's current open-ended SCD Type 2 version.
