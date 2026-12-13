@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: fct_reviews
+    description: Gold review fact table (1,885 unique reviews, incremental merge on review_id) preserving all deduplicated reviews with explicit is_in_contract and location_status columns so BI and notebooks can verify DQ-07 directly.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: review_id
+        description: Primary key uniquely identifying each deduplicated consumer review (DQ-01).
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: location_id
+        description: Foreign key to dim_locations identifying the reviewed physical location.
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_locations')
+              field: location_id
+      - name: business_id
+        description: Parent customer account identifier resolved via 1:1 SCD Type 2 join (DQ-03).
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: directory
+        description: Uppercase consumer review platform where the review was posted (GOOGLE, FACEBOOK, TRIPADVISOR, YELP).
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: rating
+        description: Consumer star rating from 1 (lowest) to 5 (highest).
+        data_type: integer
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false
+      - name: review_created_at
+        description: Standardized UTC TIMESTAMP_NTZ when the review was created, parsed from mixed ISO and DD/MM/YYYY raw formats (DQ-02).
+        data_type: timestamp_ntz
+        data_tests:
+          - not_null
+      - name: review_year_month
+        description: Year-month cohort string (YYYY-MM) derived from review_created_at for monthly trend reporting.
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: response_status
+        description: Standardized review reply state ('PENDING' or 'RESPONDED', with raw 'REPLIED' mapped to 'RESPONDED' per DQ-05).
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['PENDING', 'RESPONDED']
+      - name: responded_at
+        description: UTC TIMESTAMP_NTZ when the business replied to the review (NULL when PENDING).
+        data_type: timestamp_ntz
+      - name: reply_time_hours_raw
+        description: Unclamped elapsed hours between review_created_at and responded_at retained for timezone-skew auditability (DQ-06).
+        data_type: float
+      - name: reply_time_hours
+        description: Elapsed hours between review_created_at and responded_at with <1h negative UTC skews clamped to 0.0 and unreplied rows preserved as NULL (DQ-06).
+        data_type: float
+      - name: plan_tier
+        description: Point-in-time product subscription tier active for the location when the review was created (SCD Type 2, DQ-03 & DQ-05).
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['BASIC', 'PROFESSIONAL', 'ENTERPRISE', 'UNKNOWN']
+      - name: country
+        description: Uppercase ISO country code of the location.
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: industry
+        description: Business vertical of the customer account.
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: location_status
+        description: Current SCD Type 1 status of the location as of extract date 2026-11-01 ('ACTIVE' or 'CHURNED').
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['ACTIVE', 'CHURNED']
+      - name: location_created_date
+        description: Date the location was created in Uberall.
+        data_type: date
+        data_tests:
+          - not_null
+      - name: location_churned_date
+        description: Date the location churned (NULL for active locations).
+        data_type: date
+      - name: is_in_contract
+        description: TRUE when the location was ACTIVE or the review arrived before location_churned_date (n = 1,749); filter on TRUE for product KPIs per DQ-07.
+        data_type: boolean
+        data_tests:
+          - not_null
+      - name: is_post_churn
+        description: TRUE when the location is CHURNED and the review arrived on or after location_churned_date (n = 136, 0.0% reply rate per DQ-07).
+        data_type: boolean
+        data_tests:
+          - not_null
+      - name: is_csat_positive
+        description: TRUE when rating is 4 or 5 stars.
+        data_type: boolean
+        data_tests:
+          - not_null
+      - name: is_replied
+        description: TRUE when responded_at IS NOT NULL.
+        data_type: boolean
+        data_tests:
+          - not_null
+      - name: is_replied_48h
+        description: TRUE when responded_at IS NOT NULL and reply_time_hours <= 48.0 (North Star SLA numerator).
+        data_type: boolean
+        data_tests:
+          - not_null
