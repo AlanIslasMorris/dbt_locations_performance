@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: stg_uberall__locations
+    description: 1:1 cleaned view of raw SCD Type 2 customer locations with normalized plan tiers and coalesced validity windows.
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+      - name: business_id
+        data_tests:
+          - not_null
+      - name: plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['BASIC', 'PROFESSIONAL', 'ENTERPRISE', 'UNKNOWN']
+      - name: location_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['ACTIVE', 'CHURNED']
+      - name: valid_from_at
+        data_tests:
+          - not_null
+      - name: valid_to_at
+        data_tests:
+          - not_null
+
+  - name: stg_uberall__reviews
+    description: 1:1 cleaned view of raw consumer reviews with mixed DD/MM/YYYY and ISO timestamps parsed to UTC TIMESTAMP_NTZ and REPLIED mapped to RESPONDED.
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+      - name: location_id
+        data_tests:
+          - not_null
+      - name: review_created_at
+        data_tests:
+          - not_null
+      - name: response_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['PENDING', 'RESPONDED']
+
+unit_tests:
+  - name: test_stg_uberall__reviews_mixed_dates_and_status
+    description: Verifies DQ-02 mixed DD/MM/YYYY and ISO timestamp parsing (including ambiguous day <= 12) and DQ-05 REPLIED -> RESPONDED mapping.
+    model: stg_uberall__reviews
+    given:
+      - input: source('uberall_raw', 'reviews')
+        rows:
+          - review_id: 'R-1'
+            location_id: 'L-1'
+            directory: 'google'
+            rating: 1
+            review_created_at: '25/03/2026 05:15'
+            response_status: 'REPLIED'
+            responded_at: '2026-03-31T07:48:01Z'
+          - review_id: 'R-2'
+            location_id: 'L-1'
+            directory: 'yelp'
+            rating: 5
+            review_created_at: '05/03/2026 10:00'
+            response_status: 'PENDING'
+            responded_at: null
+          - review_id: 'R-3'
+            location_id: 'L-1'
+            directory: 'facebook'
+            rating: 4
+            review_created_at: '2026-10-08 03:21:16'
+            response_status: 'RESPONDED'
+            responded_at: '2026-10-08T12:00:00Z'
+    expect:
+      rows:
+        - review_id: 'R-1'
+          location_id: 'L-1'
+          directory: 'GOOGLE'
+          rating: 1
+          review_created_at: '2026-03-25 05:15:00'
+          response_status: 'RESPONDED'
+          responded_at: '2026-03-31 07:48:01'
+        - review_id: 'R-2'
+          location_id: 'L-1'
+          directory: 'YELP'
+          rating: 5
+          review_created_at: '2026-03-05 10:00:00'
+          response_status: 'PENDING'
+          responded_at: null
+        - review_id: 'R-3'
+          location_id: 'L-1'
+          directory: 'FACEBOOK'
+          rating: 4
+          review_created_at: '2026-10-08 03:21:16'
+          response_status: 'RESPONDED'
+          responded_at: '2026-10-08 12:00:00'

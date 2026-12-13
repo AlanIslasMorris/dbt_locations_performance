@@ -1,0 +1,186 @@
+version: 2
+
+models:
+  - name: int_reviews_deduped_and_enriched
+    description: One row per unique review (1,885 rows), deduplicated with RESPONDED priority, NULL-safe <1h UTC skew clamping, strict 1:1 SCD Type 2 location enrichment, and DQ-07 contract-window flagging.
+    columns:
+      - name: review_id
+        data_tests:
+          - unique
+          - not_null
+      - name: location_id
+        data_tests:
+          - not_null
+      - name: business_id
+        data_tests:
+          - not_null
+      - name: plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['BASIC', 'PROFESSIONAL', 'ENTERPRISE', 'UNKNOWN']
+      - name: is_in_contract
+        data_tests:
+          - not_null
+      - name: is_replied_48h
+        data_tests:
+          - not_null
+
+unit_tests:
+  - name: test_int_reviews_dedup_pending_to_responded
+    description: Verifies DQ-01 deduplication prioritizes RESPONDED over PENDING for duplicate review_ids.
+    model: int_reviews_deduped_and_enriched
+    given:
+      - input: ref('stg_uberall__reviews')
+        rows:
+          - review_id: 'R-204081'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 5
+            review_created_at: '2026-03-01 10:00:00'
+            response_status: 'PENDING'
+            responded_at: null
+          - review_id: 'R-204081'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 5
+            review_created_at: '2026-03-01 10:00:00'
+            response_status: 'RESPONDED'
+            responded_at: '2026-03-01 20:00:00'
+          - review_id: 'R-204081'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 5
+            review_created_at: '2026-03-01 10:00:00'
+            response_status: 'RESPONDED'
+            responded_at: '2026-03-01 20:00:00'
+      - input: ref('stg_uberall__locations')
+        rows:
+          - location_id: 'L-10001'
+            business_id: 'B-2001'
+            plan_tier: 'PROFESSIONAL'
+            country: 'DE'
+            industry: 'Hospitality'
+            location_status: 'ACTIVE'
+            created_date: '2024-01-01'
+            churned_date: null
+            valid_from_at: '2024-01-01 00:00:00'
+            valid_to_at: '2099-12-31 00:00:00'
+            is_current_version: true
+    expect:
+      rows:
+        - review_id: 'R-204081'
+          response_status: 'RESPONDED'
+          reply_time_hours: 10.0
+          is_replied: true
+          is_replied_48h: true
+
+  - name: test_int_reviews_utc_skew_clamp_null_safe
+    description: Verifies DQ-06 clamps negative UTC skew < 1 hour to 0.0 while keeping unreplied PENDING rows NULL.
+    model: int_reviews_deduped_and_enriched
+    given:
+      - input: ref('stg_uberall__reviews')
+        rows:
+          - review_id: 'R-SKEW'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 4
+            review_created_at: '2026-03-10 10:00:00'
+            response_status: 'RESPONDED'
+            responded_at: '2026-03-10 09:30:00'
+          - review_id: 'R-UNREPLIED'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 2
+            review_created_at: '2026-03-10 10:00:00'
+            response_status: 'PENDING'
+            responded_at: null
+      - input: ref('stg_uberall__locations')
+        rows:
+          - location_id: 'L-10001'
+            business_id: 'B-2001'
+            plan_tier: 'ENTERPRISE'
+            country: 'DE'
+            industry: 'Retail'
+            location_status: 'ACTIVE'
+            created_date: '2024-01-01'
+            churned_date: null
+            valid_from_at: '2024-01-01 00:00:00'
+            valid_to_at: '2099-12-31 00:00:00'
+            is_current_version: true
+    expect:
+      rows:
+        - review_id: 'R-SKEW'
+          reply_time_hours: 0.0
+          is_replied: true
+          is_replied_48h: true
+        - review_id: 'R-UNREPLIED'
+          reply_time_hours: null
+          is_replied: false
+          is_replied_48h: false
+
+  - name: test_int_reviews_scd2_boundaries_and_in_contract
+    description: Verifies DQ-03 half-open [valid_from_at, valid_to_at) SCD2 join without fan-out and DQ-07 pre-churn vs post-churn flagging.
+    model: int_reviews_deduped_and_enriched
+    given:
+      - input: ref('stg_uberall__reviews')
+        rows:
+          - review_id: 'R-BEFORE-UPGRADE'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 5
+            review_created_at: '2026-01-22 23:59:59'
+            response_status: 'RESPONDED'
+            responded_at: '2026-01-23 05:00:00'
+          - review_id: 'R-ON-BOUNDARY'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 5
+            review_created_at: '2026-01-23 00:00:00'
+            response_status: 'RESPONDED'
+            responded_at: '2026-01-23 05:00:00'
+          - review_id: 'R-POST-CHURN'
+            location_id: 'L-10001'
+            directory: 'GOOGLE'
+            rating: 3
+            review_created_at: '2026-06-06 00:00:00'
+            response_status: 'PENDING'
+            responded_at: null
+      - input: ref('stg_uberall__locations')
+        rows:
+          - location_id: 'L-10001'
+            business_id: 'B-2001'
+            plan_tier: 'BASIC'
+            country: 'DE'
+            industry: 'Hospitality'
+            location_status: 'CHURNED'
+            created_date: '2024-12-30'
+            churned_date: '2026-06-06'
+            valid_from_at: '2024-12-30 00:00:00'
+            valid_to_at: '2026-01-23 00:00:00'
+            is_current_version: false
+          - location_id: 'L-10001'
+            business_id: 'B-2001'
+            plan_tier: 'PROFESSIONAL'
+            country: 'DE'
+            industry: 'Hospitality'
+            location_status: 'CHURNED'
+            created_date: '2024-12-30'
+            churned_date: '2026-06-06'
+            valid_from_at: '2026-01-23 00:00:00'
+            valid_to_at: '2099-12-31 00:00:00'
+            is_current_version: true
+    expect:
+      rows:
+        - review_id: 'R-BEFORE-UPGRADE'
+          plan_tier: 'BASIC'
+          is_in_contract: true
+          is_post_churn: false
+        - review_id: 'R-ON-BOUNDARY'
+          plan_tier: 'PROFESSIONAL'
+          is_in_contract: true
+          is_post_churn: false
+        - review_id: 'R-POST-CHURN'
+          plan_tier: 'PROFESSIONAL'
+          is_in_contract: false
+          is_post_churn: true
