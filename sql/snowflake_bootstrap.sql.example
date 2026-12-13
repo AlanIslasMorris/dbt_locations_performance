@@ -37,7 +37,15 @@ begin
     grant usage, create table, create view, create stage
         on schema UBERALL_CASE.DEV to role UBERALL_CASE_DBT_DEV;
 
-    return 'UBERALL_CASE database, schemas, and UBERALL_CASE_DBT_DEV role provisioned';
+    -- Dedicated Bronze ingestion role (separation of duties: writes strictly to RAW)
+    create role if not exists UBERALL_CASE_INGEST;
+    grant role UBERALL_CASE_INGEST to role SYSADMIN;
+    grant usage on warehouse COMPUTE_WH to role UBERALL_CASE_INGEST;
+    grant usage on database UBERALL_CASE to role UBERALL_CASE_INGEST;
+    grant usage, create table, create stage
+        on schema UBERALL_CASE.RAW to role UBERALL_CASE_INGEST;
+
+    return 'UBERALL_CASE database, schemas, and UBERALL_CASE_DBT_DEV / UBERALL_CASE_INGEST roles provisioned';
 end;
 $$;
 
