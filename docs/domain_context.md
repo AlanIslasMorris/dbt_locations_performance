@@ -1,6 +1,6 @@
-# Domain Context & Parity Oracle (`dbt_locations_performance`)
+# Domain Context (`dbt_locations_performance`)
 
-This document is the single source of truth for the data-quality rules (`DQ-01` through `DQ-07`), business definitions, and automated parity benchmarks enforced across the Snowflake + dbt Core pipeline.
+This document records data-quality issues found during initial discovery, business definitions, and automated parity benchmarks enforced across the Snowflake + dbt Core pipeline.
 
 ## 1. Raw Data (Bronze Layer — `UBERALL_CASE.RAW`)
 * **Reporting Window:** `2025-11-01` to `2026-10-31` (extracted `2026-11-01`).
