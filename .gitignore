@@ -1,0 +1,22 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# dbt artifacts & packages
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Credentials, live profiles & account-specific bootstrap scripts
+profiles.yml
+*.p8
+*.pem
+.env
+.env.*
+sql/snowflake_bootstrap.sql
+
+# OS
+.DS_Store

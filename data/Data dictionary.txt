@@ -1,0 +1,24 @@
+# Data dictionary
+Two extracts from a simplified version of Uberall's data model. All values are fictional.
+Extract taken 2026-11-01. Reviews cover 2025-11-01 to 2026-10-31.
+
+locations.csv
+  location_id     Identifier of a customer location (a physical business site whose listings Uberall manages)
+  business_id     The customer account the location belongs to. One business has one or more locations
+  plan_tier       Product plan the location is on
+  country         ISO country code of the location
+  industry        Industry of the business
+  status          Location status
+  created_at      Date the location was created in Uberall
+  churned_at      Date the location churned, if it did
+  valid_from      Date from which this row is valid
+  valid_to        Date until which this row is valid (empty = current)
+
+reviews.csv
+  review_id          Identifier of a review left by a consumer on a directory
+  location_id        The location the review was left for
+  directory          Directory/platform the review was posted on
+  rating             Star rating, 1 to 5
+  review_created_at  When the review was created
+  response_status    Status of the response
+  responded_at       When the response was posted (UTC)
