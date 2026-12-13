@@ -7,3 +7,11 @@ dependencies = [
     "dbt-core==1.9.11",
     "dbt-snowflake==1.9.2",
 ]
+
+[project.optional-dependencies]
+eda = [
+    "pandas>=2.2,<3.0",
+    "matplotlib>=3.9,<4.0",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+]
