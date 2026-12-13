@@ -1,0 +1,68 @@
+-- ST-1 (LOCP-3): One-time Snowflake RBAC bootstrap template for UBERALL_CASE.
+-- Run in Snowsight as ACCOUNTADMIN. Keep any account-specific copy with real keys
+-- outside Git (sql/snowflake_bootstrap.sql is gitignored).
+
+-- ============================================================================
+-- 1. Preflight checks (read-only)
+-- ============================================================================
+use role ACCOUNTADMIN;
+select current_organization_name(), current_account_name(), current_account(), current_role();
+show warehouses like 'COMPUTE_WH';
+show databases like 'UBERALL_CASE';
+show roles like 'UBERALL_CASE_DBT_DEV';
+
+-- ============================================================================
+-- 2. Provision database, RAW/DEV schemas, and least-privilege dbt role
+--    Note: DDL auto-commits inside Snowflake Scripting blocks.
+-- ============================================================================
+execute immediate
+$$
+begin
+    create database if not exists UBERALL_CASE;
+    create schema if not exists UBERALL_CASE.RAW;
+    create schema if not exists UBERALL_CASE.DEV;
+
+    create role if not exists UBERALL_CASE_DBT_DEV;
+    grant role UBERALL_CASE_DBT_DEV to role SYSADMIN;
+
+    grant usage on warehouse COMPUTE_WH to role UBERALL_CASE_DBT_DEV;
+    grant usage on database UBERALL_CASE to role UBERALL_CASE_DBT_DEV;
+
+    -- RAW schema: read-only for dbt transformations (tables loaded in ST-2)
+    grant usage on schema UBERALL_CASE.RAW to role UBERALL_CASE_DBT_DEV;
+    grant select on all tables in schema UBERALL_CASE.RAW to role UBERALL_CASE_DBT_DEV;
+    grant select on future tables in schema UBERALL_CASE.RAW to role UBERALL_CASE_DBT_DEV;
+
+    -- DEV schema: dbt build target (views, tables, incremental merges, temp stages)
+    grant usage, create table, create view, create stage
+        on schema UBERALL_CASE.DEV to role UBERALL_CASE_DBT_DEV;
+
+    return 'UBERALL_CASE database, schemas, and UBERALL_CASE_DBT_DEV role provisioned';
+end;
+$$;
+
+-- ============================================================================
+-- 3. Bind role to a TYPE = SERVICE user (pick Option A OR Option B)
+-- ============================================================================
+
+-- Option A (Fastest): Reuse existing RSA-authenticated service user (e.g. TITANIC_V2_DBT_SVC)
+-- grant role UBERALL_CASE_DBT_DEV to user <EXISTING_SERVICE_USER>;
+
+-- Option B (Strictest isolation): Create a dedicated service user with its own RSA public key
+/*
+create user if not exists UBERALL_CASE_DBT_SVC
+    type = SERVICE
+    default_role = UBERALL_CASE_DBT_DEV
+    default_secondary_roles = ()
+    default_warehouse = COMPUTE_WH
+    default_namespace = UBERALL_CASE.DEV
+    rsa_public_key = '<PASTE_PUBLIC_KEY_WITHOUT_HEADERS>';
+grant role UBERALL_CASE_DBT_DEV to user UBERALL_CASE_DBT_SVC;
+*/
+
+-- ============================================================================
+-- 4. Post-flight verification (read-only)
+-- ============================================================================
+show schemas in database UBERALL_CASE;
+show grants to role UBERALL_CASE_DBT_DEV;
+show future grants in schema UBERALL_CASE.RAW;
