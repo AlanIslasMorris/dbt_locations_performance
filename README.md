@@ -23,7 +23,9 @@ notebooks/eda_mart.ipynb (queries Gold FCT_REVIEWS only — zero wrangling in Py
 ```
 
 ## Key Findings & Automated Parity Benchmarks
-All rules (`DQ-01`–`DQ-07`) and expected values are documented in [docs/domain_context.md](docs/domain_context.md) and enforced on every `dbt build`. Key architectural trade-offs (`ADR-01`–`ADR-05`) are documented in [docs/architecture_decisions.md](docs/architecture_decisions.md).
+- **Stakeholder Brief:** [docs/executive_one_pager.md](docs/executive_one_pager.md) *(action-oriented insights & prioritized roadmap for Product, CS, and FP&A)*
+- **Data Rules & Benchmarks:** [docs/domain_context.md](docs/domain_context.md) (`DQ-01`–`DQ-07`, enforced on every `dbt build`)
+- **Engineering Trade-Offs:** [docs/architecture_decisions.md](docs/architecture_decisions.md) (`ADR-01`–`ADR-05`)
 
 - **Headline Metric — In-Contract 48-Hour Review Reply Rate:** **`41.2%`** (`n = 1,749` in-contract reviews; `136` post-churn reviews retained and flagged via `is_in_contract = FALSE` at `0.0%` reply rate to prevent reverse-causality bias per `DQ-07`).
 - **4.0× Plan-Tier Ladder:** `BASIC` (`16.6%`) → `PROFESSIONAL` (`41.2%`) → `ENTERPRISE` (`65.5%`).
