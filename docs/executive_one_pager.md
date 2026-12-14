@@ -9,7 +9,7 @@
 > **Core Insight:** Only **`41.2%`** of active-contract reviews are answered within 48 hours — not because customers are slow, but because **`48.8%` (`854` reviews) go completely unseen or unanswered**, and **effort is misallocated toward easy 5★ compliments instead of high-stakes 1–3★ reviews.**
 > When customers engage, **`80.4%` already reply within 48 hours** (`720 / 895`). Yet 48h response drops **`11.3 pp`** on critical **1–3★ reviews** (`32.6%` vs. `43.9%` on 4–5★).
 
-$$\text{48h SLA Rate } (41.2\%) = \text{Reply Adoption } (51.2\%) \times \text{48h Speed Among Responders } (80.4\%)$$
+**Metric Decomposition:** **48h SLA Rate (`41.2%`)** = **Reply Adoption (`51.2%`)** × **48h Speed Among Responders (`80.4%`)**
 
 **Strategic Recommendation:** Do **not** chase a 100% reply rate (auto-replying *"Thanks!"* to generic 5★ compliments creates low-value slop and wastes manager time). Instead, shift to a **Tiered 48-Hour SLA** focused on **three high-impact business levers**: (1) closing the non-Google inbox blind spot (`YELP`, `TRIPADVISOR`), (2) unblocking 1–3★ triage and `Healthcare` compliance friction, and (3) targeted CS intervention on 4 high-volume laggard accounts.
 
@@ -34,7 +34,7 @@ Even Uberall's highest-paying **`ENTERPRISE`** accounts — who prove what "grea
 * **Portfolio-wide:** `YELP` (`19.8%` SLA, `74.7%` unanswered) and `TRIPADVISOR` (`27.5%` SLA, `65.3%` unanswered) trail `GOOGLE` (`48.2%` SLA) by **2.4×**, and the **`US` market** (`24.5%` SLA, `66.8%` unanswered) lags core EU (`DE 47.0%`, `GB 46.7%`, `FR 45.1%`).
 
 ### 2. Backwards Prioritization: Fast on Compliments, Stalled on Critical & Regulated Reviews
-* **Critical reviews (1–3★):** Customers reply at the same rate (`51.5%` vs. `51.1%` on 4–5★), but **48h SLA falls from `43.9%` to `32.6%`** (`63.3%` speed vs. `85.9%`). On **1–2★ reviews**, `BASIC` collapses to **`7.7%`** and `PROFESSIONAL` drops to **`23.9%`**, whereas `ENTERPRISE` holds **`65.8%`**. Managers hesitate or escalate manually when stakes are high.
+* **Critical reviews (1–3★):** Customers reply at the same rate (`51.5%` vs. `51.1%` on 4–5★), but **48h SLA falls from `43.9%` to `32.6%`** (`63.3%` speed vs. `86.1%`). On **1–2★ reviews**, `BASIC` collapses to **`7.7%`** and `PROFESSIONAL` drops to **`23.9%`**, whereas `ENTERPRISE` holds **`65.8%`**. Managers hesitate or escalate manually when stakes are high.
 * **`Healthcare` vertical (`22.3%` SLA, `72.1%` unanswered):** Responders still hit `80.0%` 48h speed once approved, and **`Healthcare` lags even inside `ENTERPRISE`** (`35.3%` vs. `67.3%` for `ENTERPRISE` `Restaurants`, `-32.0 pp`) — pointing to **compliance/approval friction**, not plan-tier mix.
 
 ### 3. Sharp Account-Level Concentration Creates Immediate CS Quick Wins
