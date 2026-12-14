@@ -9,7 +9,7 @@
 > **Core Insight:** Only **`41.2%`** of active-contract reviews are answered within 48 hours — not because customers are slow, but because **`48.8%` (`854` reviews) go completely unseen or unanswered**, and **effort is misallocated toward easy 5★ compliments instead of high-stakes 1–3★ reviews.**
 > When customers engage, **`80.4%` already reply within 48 hours** (`720 / 895`). Yet 48h response drops **`11.3 pp`** on critical **1–3★ reviews** (`32.6%` vs. `43.9%` on 4–5★).
 
-**Metric Decomposition:** **48h SLA Rate (`41.2%`)** = **Reply Adoption (`51.2%`)** × **48h Speed Among Responders (`80.4%`)**
+**Metric Decomposition:** **48h SLA Rate (`41.2%`)** = **Reply Rate (`51.2%`)** × **48h Speed Among Responders (`80.4%`)**
 
 **Strategic Recommendation:** Do **not** chase a 100% reply rate (auto-replying *"Thanks!"* to generic 5★ compliments creates low-value slop and wastes manager time). Instead, shift to a **Tiered 48-Hour SLA** focused on **three high-impact business levers**: (1) closing the non-Google inbox blind spot (`YELP`, `TRIPADVISOR`), (2) prioritizing 1–3★ review triage and investigating the `Healthcare` vertical gap, and (3) targeted CS intervention on 4 high-volume laggard accounts.
 
@@ -30,7 +30,7 @@
 ## 2. Three Root Causes Driving Underperformance
 
 ### 1. Non-Google Blind Spot Is a Product Gap — Not a Customer-Bandwidth Excuse
-Even Uberall's highest-paying **`ENTERPRISE`** accounts — who prove what "great" looks like on **`GOOGLE`** at **`78.2%` 48h SLA (`82.5%` adoption, `94.7%` speed, `n = 275`)** — drop **41.1 pp** on **`TRIPADVISOR` + `YELP`** to **`37.1%` 48h SLA (`40.5%` adoption, `n = 116`)**, while their speed among responders stays **`91.5%`**.
+Even Uberall's highest-paying **`ENTERPRISE`** accounts — who prove what "great" looks like on **`GOOGLE`** at **`78.2%` 48h SLA (`82.5%` reply rate, `94.7%` speed, `n = 275`)** — drop **41.1 pp** on **`TRIPADVISOR` + `YELP`** to **`37.1%` 48h SLA (`40.5%` reply rate, `n = 116`)**, while their speed among responders stays **`91.5%`**.
 * **Portfolio-wide:** `YELP` (`19.8%` SLA, `74.7%` unanswered) and `TRIPADVISOR` (`27.5%` SLA, `65.3%` unanswered) trail `GOOGLE` (`48.2%` SLA) by **2.4×**, and the **`US` market** (`24.5%` SLA, `66.8%` unanswered) lags core EU (`DE 47.0%`, `GB 46.7%`, `FR 45.1%`).
 
 ### 2. Backwards Prioritization: Fast on Compliments, Stalled on Critical & `Healthcare` Reviews
@@ -47,7 +47,7 @@ Even Uberall's highest-paying **`ENTERPRISE`** accounts — who prove what "grea
 
 | Priority | Owner | Target Segment | Concrete Action | Business Outcome |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **Product** | `YELP`, `TRIPADVISOR`, `US` (`384` non-Google reviews; `266` unanswered) | Surface non-Google reviews in unified inbox with real-time push/email alerts matching Google parity. | Captures immediate adoption lift where responder speed is already `78%–92%`. |
+| **1** | **Product** | `YELP`, `TRIPADVISOR`, `US` (`384` non-Google reviews; `266` unanswered) | Surface non-Google reviews in unified inbox with real-time push/email alerts matching Google parity. | Captures immediate reply rate lift where responder speed is already `78%–92%`. |
 | **2** | **Product + CS** | `BASIC` (`16.6%`), `PROFESSIONAL` (`41.2%`), `Healthcare` (`22.3%`) | Launch a **Tiered 48h SLA** with instant escalation alerts and guided response workflows for **1–3★ and substantive reviews**, plus CS discovery with `Healthcare` accounts to diagnose their `72.1%` unanswered backlog. | Closes the `11.3 pp` 1–3★ response gap, targets `Healthcare`'s high unanswered rate, and avoids robotic replies on generic 5★ compliments. |
 | **3** | **Customer Success** | `B-2060`, `B-2053`, `B-2029`, `B-2014` (`218` reviews) | Run targeted workflow & alert-setup reviews with these 4 accounts using `B-2020` (`67.7%` SLA) as the benchmark playbook. | Recovers up to `12.5%` of portfolio volume with zero engineering wait time. |
 | **4** | **Product + FP&A** | Next-Quarter Metric Evolution | Add review text / actionable-intent classification (`has_question` / `substantive_feedback`) so Uberall measures **Actionable-Review 48h SLA** instead of raw reply volume. | Aligns incentives with meaningful customer recovery and Google Maps context enrichment — avoiding AI slop. |
