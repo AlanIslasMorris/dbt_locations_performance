@@ -11,7 +11,7 @@
 
 **Metric Decomposition:** **48h SLA Rate (`41.2%`)** = **Reply Adoption (`51.2%`)** × **48h Speed Among Responders (`80.4%`)**
 
-**Strategic Recommendation:** Do **not** chase a 100% reply rate (auto-replying *"Thanks!"* to generic 5★ compliments creates low-value slop and wastes manager time). Instead, shift to a **Tiered 48-Hour SLA** focused on **three high-impact business levers**: (1) closing the non-Google inbox blind spot (`YELP`, `TRIPADVISOR`), (2) unblocking 1–3★ triage and `Healthcare` compliance friction, and (3) targeted CS intervention on 4 high-volume laggard accounts.
+**Strategic Recommendation:** Do **not** chase a 100% reply rate (auto-replying *"Thanks!"* to generic 5★ compliments creates low-value slop and wastes manager time). Instead, shift to a **Tiered 48-Hour SLA** focused on **three high-impact business levers**: (1) closing the non-Google inbox blind spot (`YELP`, `TRIPADVISOR`), (2) prioritizing 1–3★ review triage and investigating the `Healthcare` vertical gap, and (3) targeted CS intervention on 4 high-volume laggard accounts.
 
 ---
 
@@ -33,9 +33,9 @@
 Even Uberall's highest-paying **`ENTERPRISE`** accounts — who prove what "great" looks like on **`GOOGLE`** at **`78.2%` 48h SLA (`82.5%` adoption, `94.7%` speed, `n = 275`)** — drop **41.1 pp** on **`TRIPADVISOR` + `YELP`** to **`37.1%` 48h SLA (`40.5%` adoption, `n = 116`)**, while their speed among responders stays **`91.5%`**.
 * **Portfolio-wide:** `YELP` (`19.8%` SLA, `74.7%` unanswered) and `TRIPADVISOR` (`27.5%` SLA, `65.3%` unanswered) trail `GOOGLE` (`48.2%` SLA) by **2.4×**, and the **`US` market** (`24.5%` SLA, `66.8%` unanswered) lags core EU (`DE 47.0%`, `GB 46.7%`, `FR 45.1%`).
 
-### 2. Backwards Prioritization: Fast on Compliments, Stalled on Critical & Regulated Reviews
+### 2. Backwards Prioritization: Fast on Compliments, Stalled on Critical & `Healthcare` Reviews
 * **Critical reviews (1–3★):** Customers reply at the same rate (`51.5%` vs. `51.1%` on 4–5★), but **48h SLA falls from `43.9%` to `32.6%`** (`63.3%` speed vs. `86.1%`). On **1–2★ reviews**, `BASIC` collapses to **`7.7%`** and `PROFESSIONAL` drops to **`23.9%`**, whereas `ENTERPRISE` holds **`65.8%`**. Managers hesitate or escalate manually when stakes are high.
-* **`Healthcare` vertical (`22.3%` SLA, `72.1%` unanswered):** Responders still hit `80.0%` 48h speed once approved, and **`Healthcare` lags even inside `ENTERPRISE`** (`35.3%` vs. `67.3%` for `ENTERPRISE` `Restaurants`, `-32.0 pp`) — pointing to **compliance/approval friction**, not plan-tier mix.
+* **`Healthcare` vertical (`22.3%` SLA, `72.1%` unanswered):** Responders still hit `80.0%` 48h speed when they do engage, and **`Healthcare` lags even inside `ENTERPRISE`** (`35.3%` vs. `67.3%` for `ENTERPRISE` `Restaurants`, `-32.0 pp`, `n = 17` directional) — showing the gap persists independent of plan tier and warrants direct CS discovery.
 
 ### 3. Sharp Account-Level Concentration Creates Immediate CS Quick Wins
 * The **Top 10 businesses represent `42.8%` of all active reviews (`749`)**. While 8 of the Top 10 reply to `52%–72%` of reviews (led by `B-2020` at `67.7%` SLA / `8.0h` median), two top-10 accounts — **`B-2060`** (`82` reviews, **`14.6%` SLA**, `48.8h` median) and **`B-2053`** (`63` reviews, **`28.6%` SLA**, lowest Top-10 CSAT at `61.9`) — stick out sharply.
@@ -48,7 +48,7 @@ Even Uberall's highest-paying **`ENTERPRISE`** accounts — who prove what "grea
 | Priority | Owner | Target Segment | Concrete Action | Business Outcome |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | **Product** | `YELP`, `TRIPADVISOR`, `US` (`384` non-Google reviews; `266` unanswered) | Surface non-Google reviews in unified inbox with real-time push/email alerts matching Google parity. | Captures immediate adoption lift where responder speed is already `78%–92%`. |
-| **2** | **Product** | `BASIC` (`16.6%`), `PROFESSIONAL` (`41.2%`), `Healthcare` (`22.3%`) | Launch a **Tiered 48h SLA**: instant escalation alerts + pre-approved/HIPAA-safe templates for **1–3★ and substantive reviews**, rather than pushing robotic replies on generic 5★ compliments. | Closes the `11.3 pp` 1–3★ response gap, unlocks `Healthcare`'s `72.1%` backlog, and protects brand authenticity. |
+| **2** | **Product + CS** | `BASIC` (`16.6%`), `PROFESSIONAL` (`41.2%`), `Healthcare` (`22.3%`) | Launch a **Tiered 48h SLA** with instant escalation alerts and guided response workflows for **1–3★ and substantive reviews**, plus CS discovery with `Healthcare` accounts to diagnose their `72.1%` unanswered backlog. | Closes the `11.3 pp` 1–3★ response gap, targets `Healthcare`'s high unanswered rate, and avoids robotic replies on generic 5★ compliments. |
 | **3** | **Customer Success** | `B-2060`, `B-2053`, `B-2029`, `B-2014` (`218` reviews) | Run targeted workflow & alert-setup reviews with these 4 accounts using `B-2020` (`67.7%` SLA) as the benchmark playbook. | Recovers up to `12.5%` of portfolio volume with zero engineering wait time. |
 | **4** | **Product + FP&A** | Next-Quarter Metric Evolution | Add review text / actionable-intent classification (`has_question` / `substantive_feedback`) so Uberall measures **Actionable-Review 48h SLA** instead of raw reply volume. | Aligns incentives with meaningful customer recovery and Google Maps context enrichment — avoiding AI slop. |
 
